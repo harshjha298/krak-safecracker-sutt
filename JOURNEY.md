@@ -1,7 +1,7 @@
 # Journey
 
 ## 29/12, 5:00 PM (~2 hours):
-Started setting up everything, including the repo and client. Ran the starter client, which guesses randomly, to visualise how client.py works. Also tried hearing the brand A, B, C, and X audios myself, but it was hard to differentiate the ticks. Tried hearing run 242 to see how it works from the clips stored [3 runs per safe for 10 safes > practice run only].
+Started setting up everything, including the repo and client. Ran the starter client, which guesses randomly, to visualise how client.py works. Also tried hearing the brand A, B, C, and X audios myself, but it was hard to differentiate the ticks. Tried hearing run 242 to see how it works from the clips stored [3 guesses per safe for 10 safes > practice run only].
 
 ## 29/12, 8:06 PM [JUST A NOTE] (~12 hours):
 Also, I wanted to write that before starting all of this, yesterday, I spent some time understanding spectrograms and spectrographs. Initially, I used some online tools to convert audio to spectrograms [random audio; made noise and ticks myself; intentionally strong and loud ticks] and observed the ticks on the graph; the ticks were like impulses in the spectrograms. I learnt Python and a few of the libraries in the last few days, as I was only comfortable in C++.
