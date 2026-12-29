@@ -11,7 +11,7 @@ def ticksCounter(realCode, guessCode):      #func only for testing
 
 def nextCodeGuess(dictOfGuessCodes):             #parameter: dictionary of all guessed codes, with ticks
     if len(dictOfGuessCodes) == 0:
-        return "000000"
+        return "000000"                                 #code works on last key-value pair of dictionary only, while retaining th previous pairs.
     else:
         lastKey = list(dictOfGuessCodes)[-1]            
         lastValue = dictOfGuessCodes[lastKey]               #lastKey/ TICKS are considered to be integers (not strings; will use it further)
@@ -21,7 +21,7 @@ def nextCodeGuess(dictOfGuessCodes):             #parameter: dictionary of all g
         nextGuess = startStr + midStr + endStr                  #string join
         return nextGuess                            #returns: the next guess code; added to the same dict LATER with ticks from model
             
-def nextDigit(a):
+def nextDigit(a):               #func for choosing digit (read JOURNEY.md, why not used random)
     if a < 9:
         a += 1
     else:
@@ -32,7 +32,7 @@ def testSearcher(realCode):     #func only for testing
     guesses = 0
     dictOfGuessCodes = {}
     while(1):
-        guess = nextCodeGuess(dictOfGuessCodes)         #first guesses a code as per above function
+        guess = nextCodeGuess(dictOfGuessCodes)         #first guesses a code as per above function, taking last pair of dictionary, most updated one
         ticks = ticksCounter(realCode, guess)           #counts ticks for the code wrt real code; here real code is considered to be given already for testing
         dictOfGuessCodes.update({guess : ticks})        #update dict with new code and corresponding tick count
         guesses += 1
@@ -41,7 +41,7 @@ def testSearcher(realCode):     #func only for testing
 
 if __name__ == "__main__":                             #this is only when checking, wont be executed while importing as library in final file 
     totalGuesses = 0
-    for j in range(500):
+    for j in range(500):                                #arbitrary 500 safes taken for testing, changed to 100-1000 while testing
         safeCode = ""
         for i in range (6):
             z = random.randint(0, 9)
