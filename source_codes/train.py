@@ -20,9 +20,3 @@ trainX, testX = train_test_split(                                         #only 
     f_X, test_size=20, random_state=1, stratify=f_X["digits_correct"]      #theoretical probablity can't be equal to practical prob for less data
 )                                                                             
 
-
-'''
-print(len(trainABC), len(testABC), len(trainX), len(testX))         #AI generated for testing purpose only
-print(testX["digits_correct"].value_counts())
-print(f_X["digits_correct"].value_counts())
-'''
