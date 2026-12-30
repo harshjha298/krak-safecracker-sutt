@@ -17,3 +17,6 @@ In train.py, in my first random split for X, 8 out of 20 test clips had exactly 
 
 ## 31/12, 2:30 AM (~1.5 hour):
 I built audio to spectrogram converting function in model.py using soundfile and demonstrated using matplotlib's pyplot. I also set up the log scale value considering exponential loudness [help using AI], nperseg=256, noverlap=192. Each clip becomes 129 × 309. I observed spots in "train_000001", (its spectrogram), but saw hard to differentiate 8 spots, which is almost impossible to tell if they are ticks or not by naked eyes. That's why, I inferred, a CNN must be used. I considered to use ready-made CNN at first but now proceeding with my own basic CNN [using AI Help and cheatsheet functions]. Also, I read on Conv a bit and connected it with my previous knowledge of co-variance.
+
+## 31/12, 2:50 AM [LOG]:
+I couldn't see any difference between the real ticks and the fake ones at first from audio to spectrograms in model.py, no sharpness or height differences. So I thought I should try increasing nperseg to make the slices longer, so that I could maybe see a difference. I changed it from 256 to 512, and noverlap from 192 to 448. Now, I could see height differences, but still that may ot work for other ticks and brands, as it seems bit blurry, so for time being, I'll go with first one only.
