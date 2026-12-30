@@ -1,6 +1,6 @@
 # Journey
 
-## 29/12, 5:00 PM (~2 hours):
+## 29/12, 5:00 PM [LOG TIME] (~2 hours):
 Started setting up everything, including the repo and client. Ran the starter client, which guesses randomly, to visualise how client.py works. Also tried hearing the brand A, B, C, and X audios myself, but it was hard to differentiate the ticks. Tried hearing run 242 to see how it works from the clips stored [3 guesses per safe for 10 safes > practice run only].
 
 ## 29/12, 8:06 PM [JUST A NOTE] (~12 hours):
@@ -14,3 +14,6 @@ Today, I started to work on the training part. Currently, I am making train.py a
 
 ## 31/12, 1:00 AM (~2 hours):
 In train.py, in my first random split for X, 8 out of 20 test clips had exactly 2 ticks when checked and only 1 had 0, an uneven distribution as first I used random choosing of 40 different audios from the 60 for training and rest for testing; thus, the model could later learn worse for 2 ticks in the case of brand X, and my test accuracy would depend too much on 2 ticks rather than all numbers of ticks (as 2 ticks are lacking in training data and abundant in testing data). So I used stratify for brand X, because 60 is small, so the theoretical probability is not the same as the practical probability of getting diverse audio (diverse wrt ticks); so we pick from each quantity of ticks, considering only the tick count column as a measure of diversity for now (stratify--> tick counts). Using AI, I asked for function for the same (as I suspected that random split can be uneven for such small dataset), for using random training data such that the ticks diversity is similar in training and testing data.
+
+## 31/12, 2:30 AM (~1.5 hour):
+I built audio to spectrogram converting function in model.py using soundfile and demonstrated using matplotlib's pyplot. I also set up the log scale value considering exponential loudness [help using AI], nperseg=256, noverlap=192. Each clip becomes 129 × 309. I observed spots in "train_000001", (its spectrogram), but saw hard to differentiate 8 spots, which is almost impossible to tell if they are ticks or not by naked eyes. That's why, I inferred, a CNN must be used. I considered to use ready-made CNN at first but now proceeding with my own basic CNN [using AI Help and cheatsheet functions]. Also, I read on Conv a bit and connected it with my previous knowledge of co-variance.
