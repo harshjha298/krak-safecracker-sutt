@@ -19,4 +19,3 @@ trainABC = f_ABC[~check_ABC]                #trainABC is a LIST with only TRAINI
 trainX, testX = train_test_split(                                         #only 60 clips, as a plain random split can be uneven. Stratify by tick count. 
     f_X, test_size=20, random_state=1, stratify=f_X["digits_correct"]      #theoretical probablity can't be equal to practical prob for less data
 )                                                                             
-
