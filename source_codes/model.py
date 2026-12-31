@@ -11,7 +11,7 @@ def audioModel(audioFile):                              #func to convert audio f
     return spectrogr                                             #spectr initially is 2d array with loudness at each time and freq and fft makes it to spectrogram using spectrogram()
 
 if __name__ == "__main__":
-    spectrogr = audioModel("data/train/recordings/train_000001.wav")        #sample test audio to check spectrogram conversion
+    spectrogr = audioModel("data/train/recordings/train_011111.wav")        #sample test audio to check spectrogram conversion
     print(spectrogr.shape, spectrogr.min(), spectrogr.max())
     plt.imshow(spectrogr, aspect="auto", origin="lower")            #plotting spectrogram using matplotlib's pyplot
     plt.colorbar()
